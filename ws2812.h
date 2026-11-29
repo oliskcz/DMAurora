@@ -3,7 +3,8 @@
 
 #include <stdint.h>
 
-#if defined(WS2812_ENABLE_RUNTIME_HANDLES) && (WS2812_ENABLE_RUNTIME_HANDLES != 0)
+#if (defined(WS2812_ENABLE_RUNTIME_HANDLES) && (WS2812_ENABLE_RUNTIME_HANDLES != 0)) || \
+    (defined(WS2812_ENABLE_SPI_FALLBACK) && (WS2812_ENABLE_SPI_FALLBACK != 0))
 #include "main.h"
 #endif
 
@@ -122,6 +123,20 @@
  *   before any handle selection reports an error; it does not silently use
  *   hidden compile-time handles.  InitWithHandles skips GPIO/DMA/NVIC setup.
  *
+ * WS2812_ENABLE_SPI_FALLBACK (default 0)
+ *   Adds a blocking, no-DMA transport through an SPI MOSI pin:
+ *
+ *     WS2812_InitSPI(led_count);
+ *     WS2812_SendSPI(&hspi1);
+ *
+ *   Each WS2812B bit is encoded as three SPI bits (100 for 0, 110 for 1).
+ *   Configure SPI as 8-bit, MSB-first, mode 0, and 2.4 MHz. The LED data input
+ *   connects to MOSI; SCK/NSS are not used by the LED. WS2812_InitSPI()
+ *   initializes only the cached frame, not the timer or DMA. This path does
+ *   not use the TIM/DMA settings and requires stm32xx_hal_spi.c in the build.
+ *   It is a separate blocking transport and must not run concurrently with
+ *   WS2812_Send().
+ *
  * Backward compatibility
  *   WS2812_LED_COUNT is accepted as a deprecated alias for
  *   WS2812_MAX_LEDS.  With WS2812_ENABLE_LEGACY_INIT=1 (default), the helper
@@ -132,7 +147,8 @@
  *   WS2812_Init(WS2812_LED_COUNT).  Set -DWS2812_ENABLE_LEGACY_INIT=0 to
  *   remove the helper.
  *
- * WS2812_API_VERSION is 3 for runtime counts plus optional runtime handles.
+ * WS2812_API_VERSION is 4 for runtime counts, optional runtime handles and the
+ * optional SPI no-DMA transport.
  *
  * WS2812_PWM_HIGH_0 / WS2812_PWM_HIGH_1 (defaults 18 / 36)
  *   Timer compare values for a 0 bit and a 1 bit.  The defaults are for
@@ -498,6 +514,14 @@
 #define WS2812_ENABLE_RUNTIME_HANDLES 0
 #endif
 
+#ifndef WS2812_ENABLE_SPI_FALLBACK
+#define WS2812_ENABLE_SPI_FALLBACK 0
+#endif
+
+#ifndef WS2812_SPI_TIMEOUT_MS
+#define WS2812_SPI_TIMEOUT_MS 20
+#endif
+
 #ifndef WS2812_START_FAILURE_CLEANUP
 #ifdef WS2812_PROFILE_LOW_OVERHEAD
 #define WS2812_START_FAILURE_CLEANUP 0
@@ -671,6 +695,11 @@ void WS2812_SetLED(uint8_t led, uint8_t red, uint8_t green, uint8_t blue);
 void WS2812_SetBrightness(uint8_t led, uint8_t brightness);
 void WS2812_Send(void);
 
+#if WS2812_ENABLE_SPI_FALLBACK
+void WS2812_InitSPI(uint16_t led_count);
+HAL_StatusTypeDef WS2812_SendSPI(SPI_HandleTypeDef *spi);
+#endif
+
 #if WS2812_ENABLE_HUETORGB
 void HueToRGB(uint8_t h, uint8_t *r, uint8_t *g, uint8_t *b);
 void WS2812_Example1(void);
@@ -681,7 +710,7 @@ void WS2812_Example1(void);
 #endif
 
 #ifndef WS2812_API_VERSION
-#define WS2812_API_VERSION 3
+#define WS2812_API_VERSION 4
 #endif
 
 #if WS2812_ENABLE_LEGACY_INIT

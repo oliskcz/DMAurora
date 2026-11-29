@@ -27,6 +27,11 @@ void ws2812_example_runtime_handles_start(TIM_HandleTypeDef *timer,
 void ws2812_example_runtime_handles_poll(void);
 #endif
 
+#if WS2812_ENABLE_SPI_FALLBACK
+void ws2812_example_spi_no_dma_start(SPI_HandleTypeDef *spi);
+void ws2812_example_spi_no_dma_poll(void);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

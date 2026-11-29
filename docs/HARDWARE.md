@@ -170,6 +170,37 @@ WS2812_InitWithHandles(&htim4, TIM_CHANNEL_2, &hdma_tim4_up, count);
 
 The application must supply the timer update DMA, GPIO alternate function, clock and IRQ. Advanced timers such as TIM1 also require their main output; the direct-start path enables it, and HAL start handles it through the HAL.
 
+## SPI no-DMA transport
+
+The optional SPI fallback does not use the timer or DMA. It encodes each WS2812B bit into three SPI bits and calls blocking `HAL_SPI_Transmit()`.
+
+A timer-update interrupt is not a practical fallback at this rate: 800 kHz leaves 10 CPU cycles per slot on an 8 MHz Cortex-M0+, which is not enough for interrupt entry, selection of the next slot and exit. SPI generates the bitstream in hardware.
+
+```text
+WS2812B 0 = 100
+WS2812B 1 = 110
+```
+
+At 2.4 MHz, one three-bit group lasts 1.25 µs.
+
+| SPI setting | Value |
+|---|---|
+| Role | Master |
+| Data size | 8-bit |
+| Bit order | MSB first |
+| Clock mode | CPOL=0, CPHA=0 |
+| Clock | 2.4 MHz |
+| MOSI | LED data input |
+| SCK | Not connected to the LED |
+| NSS | Keep asserted; the LED does not use it |
+| DMA | Disabled |
+
+Reset and leading intervals are produced by zero SPI bits. The final byte is padded with zeros so MOSI returns low.
+
+SPI clock accuracy affects the generated WS2812B timings. Choose a prescaler/clock that gets as close to 2.4 MHz as possible and verify the output on the target.
+
+The fallback needs `stm32xx_hal_spi.c`. It is independent of the timer/DMA setup, but it blocks for the full frame.
+
 ## Limitations
 
 - One chain per driver instance.

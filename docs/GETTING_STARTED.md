@@ -202,6 +202,24 @@ In a runtime-handle build, calling `WS2812_Init(count)` before `InitWithHandles(
 - Preserves cached RGB values.
 - Forces the next Send to encode.
 
+## No-DMA SPI option
+
+If the project cannot use DMA, enable:
+
+```text
+WS2812_ENABLE_SPI_FALLBACK=1
+```
+
+Configure SPI as master, 8-bit, MSB first, mode 0, 2.4 MHz and connect MOSI to the LED data input. Then use:
+
+```c
+WS2812_InitSPI(1);
+WS2812_SetLED(0, 0, 64, 255);
+WS2812_SendSPI(&hspi1);
+```
+
+This path does not require the timer or DMA setup. It blocks for the frame and does not use the DMA interrupt. See [Hardware Setup](HARDWARE.md#spi-no-dma-transport).
+
 ## First-frame check
 
 If the first frame fails:

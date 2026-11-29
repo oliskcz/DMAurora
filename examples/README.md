@@ -1,6 +1,6 @@
 # Examples
 
-Five small, copyable application modules for the STM32 WS2812B library. They use the tested C0/G0 build settings; other STM32 families use their own timer and DMA names.
+Six small, copyable application modules for the STM32 WS2812B library. The DMA examples use the tested C0/G0 build settings; other STM32 families use their own timer and DMA names.
 
 These are **application modules**, not complete CubeMX projects. Each provides a `start()` and a nonblocking `poll()` function so you can keep the generated clock, GPIO, timer and DMA initialization.
 
@@ -11,6 +11,7 @@ These are **application modules**, not complete CubeMX projects. Each provides a
 | 03 Brightness fade | Per-LED brightness animation | [`03_brightness_fade/brightness_fade.c`](03_brightness_fade/brightness_fade.c) |
 | 04 Rainbow | `HueToRGB()` and a moving palette | [`04_rainbow/rainbow.c`](04_rainbow/rainbow.c) |
 | 05 Runtime handles | Passing your own timer/channel/DMA | [`05_runtime_handles/runtime_handles.c`](05_runtime_handles/runtime_handles.c) |
+| 06 SPI no-DMA | Blocking SPI MOSI output without timer DMA | [`06_spi_no_dma/spi_no_dma.c`](06_spi_no_dma/spi_no_dma.c) |
 
 Shared declarations are in [`examples.h`](examples.h).
 
@@ -205,6 +206,33 @@ WS2812_Init(new_count);       /* keeps the selected timer/channel/DMA */
 ```
 
 The application must configure the timer channel, GPIO AF, DMA channel, DMA clock and IRQ before start.
+
+---
+
+## 06: SPI no-DMA
+
+**File:** `06_spi_no_dma/spi_no_dma.c`
+**Needs:** `WS2812_ENABLE_SPI_FALLBACK=1`
+
+```text
+WS2812_ENABLE_SPI_FALLBACK=1
+WS2812_MAX_LEDS=4
+```
+
+Configure an SPI peripheral as master, 8-bit, MSB first, mode 0, 2.4 MHz. Connect **MOSI** to the LED data input; SCK is not connected to the LED.
+
+```c
+ws2812_example_spi_no_dma_start(&hspi1);
+```
+
+The example calls:
+
+```c
+WS2812_InitSPI(1);
+WS2812_SendSPI(&hspi1);
+```
+
+This path uses no timer DMA and no timer interrupt. `HAL_SPI_Transmit()` is blocking, so the call lasts for the full LED frame.
 
 ---
 

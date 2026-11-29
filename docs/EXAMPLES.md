@@ -9,6 +9,7 @@ Ready-to-add application modules are in [`../examples/`](../examples/README.md).
 | [Brightness fade](../examples/03_brightness_fade/brightness_fade.c) | Fades per-LED brightness |
 | [Rainbow](../examples/04_rainbow/rainbow.c) | Uses `HueToRGB()` for a moving palette |
 | [Runtime handles](../examples/05_runtime_handles/runtime_handles.c) | Passes application-owned timer and DMA handles |
+| [SPI no-DMA](../examples/06_spi_no_dma/spi_no_dma.c) | Blocking SPI MOSI transport without timer DMA |
 
 All examples assume the timer, DMA, GPIO and IRQ setup described in [Getting Started](GETTING_STARTED.md).
 
@@ -122,6 +123,30 @@ WS2812_Send();
 ```
 
 The application must configure the selected timer, GPIO AF, DMA update request, DMA clock and IRQ before this call.
+
+## SPI without DMA
+
+Enable:
+
+```text
+WS2812_ENABLE_SPI_FALLBACK=1
+```
+
+Configure SPI as 8-bit, MSB first, mode 0, 2.4 MHz. Connect MOSI to the LED data input.
+
+```c
+WS2812_InitSPI(2);
+
+WS2812_SetLED(0, 255, 0, 0);
+WS2812_SetLED(1, 0, 0, 255);
+
+if (WS2812_SendSPI(&hspi1) != HAL_OK)
+{
+    /* SPI transfer failed */
+}
+```
+
+No timer, DMA channel or DMA IRQ is used. The call blocks for the frame duration.
 
 ## Legacy init
 

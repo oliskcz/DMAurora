@@ -188,6 +188,13 @@ static uint8_t pwm_data[WS2812_MAX_TOTAL_SLOTS] __attribute__((aligned(4)));
 static uint32_t pwm_data[WS2812_MAX_HALFWORD_WORDS];
 #endif
 
+#if WS2812_ENABLE_SPI_FALLBACK
+#define WS2812_SPI_BITS_PER_SLOT 3U
+#define WS2812_SPI_BUFFER_BYTES \
+    ((((uint32_t)WS2812_MAX_TOTAL_SLOTS * WS2812_SPI_BITS_PER_SLOT) + 7U) / 8U)
+static uint8_t ws2812_spi_data[WS2812_SPI_BUFFER_BYTES];
+#endif
+
 #if WS2812_ENCODER_NIBBLE_LUT
 /* A packed nibble row is four PWM slots.  Halfword DMA uses two 32-bit
  * words per row; byte DMA uses one.  This costs 64/128 B including the
@@ -869,6 +876,127 @@ void WS2812_InitWithHandles(TIM_HandleTypeDef *timer, uint32_t channel,
 void WS2812_Init(uint16_t led_count)
 {
     WS2812_InitCommon(led_count, 1U);
+}
+#endif
+
+#if WS2812_ENABLE_SPI_FALLBACK
+void WS2812_InitSPI(uint16_t led_count)
+{
+#if WS2812_FIXED_LED_COUNT
+    if (led_count != (uint16_t)WS2812_FIXED_LED_COUNT)
+#else
+    if ((led_count == 0U) || (led_count > (uint16_t)WS2812_MAX_LEDS))
+#endif
+    {
+        Error_Handler();
+        return;
+    }
+
+#if WS2812_ENABLE_BUSY_GUARD
+    if (ws2812_busy != 0U)
+    {
+        Error_Handler();
+        return;
+    }
+#endif
+
+    for (uint32_t led = 0U; led < WS2812_MAX_LEDS; led++)
+    {
+        led_brightness[led] = 255U;
+    }
+
+    ws2812_led_count = led_count;
+#if !WS2812_FIXED_LED_COUNT
+    ws2812_total_slots = (uint16_t)(WS2812_LEADING_SLOTS +
+                                    (WS2812_BITS_PER_LED * led_count) +
+                                    WS2812_RESET_SLOTS);
+#endif
+#if WS2812_ENABLE_DIRTY_SKIP
+    pwm_dirty = 1U;
+#endif
+}
+
+HAL_StatusTypeDef WS2812_SendSPI(SPI_HandleTypeDef *spi)
+{
+    uint16_t count;
+    uint32_t out_bits;
+    uint16_t out_bytes;
+    uint16_t acc = 0U;
+    uint8_t used = 0U;
+    uint8_t *out = ws2812_spi_data;
+
+    if ((spi == NULL) || (ws2812_led_count == 0U))
+    {
+        return HAL_ERROR;
+    }
+
+#if WS2812_ENABLE_BUSY_GUARD
+    if (ws2812_busy != 0U)
+    {
+        return HAL_BUSY;
+    }
+#endif
+
+    count = ws2812_led_count;
+    out_bits = (uint32_t)(WS2812_LEADING_SLOTS +
+                          (WS2812_BITS_PER_LED * count) +
+                          WS2812_RESET_SLOTS) * WS2812_SPI_BITS_PER_SLOT;
+    out_bytes = (uint16_t)((out_bits + 7U) / 8U);
+    if (out_bytes > WS2812_SPI_BUFFER_BYTES)
+    {
+        return HAL_ERROR;
+    }
+
+#define WS2812_SPI_APPEND3(bits3)                                            \
+    do                                                                       \
+    {                                                                        \
+        acc = (uint16_t)((acc << 3U) | (uint16_t)(bits3));                   \
+        used = (uint8_t)(used + 3U);                                         \
+        if (used >= 8U)                                                      \
+        {                                                                    \
+            used = (uint8_t)(used - 8U);                                     \
+            *out++ = (uint8_t)(acc >> used);                                 \
+            acc &= (uint16_t)((1U << used) - 1U);                            \
+        }                                                                    \
+    } while (0)
+
+    for (uint32_t slot = (uint32_t)WS2812_LEADING_SLOTS; slot != 0U; slot--)
+    {
+        WS2812_SPI_APPEND3(0U);
+    }
+
+    for (uint16_t led = 0U; led < count; led++)
+    {
+        const uint32_t scale = (uint32_t)led_brightness[led] + 1U;
+        uint32_t packed = led_data[led];
+
+        for (uint32_t colour = 0U; colour < 3U; colour++)
+        {
+            uint8_t value = (uint8_t)((((packed & 0xFFU) * scale) >> 8U));
+
+            packed >>= 8U;
+            for (uint32_t bit = 0U; bit < 8U; bit++)
+            {
+                WS2812_SPI_APPEND3((value & 0x80U) != 0U ? 6U : 4U);
+                value = (uint8_t)(value << 1U);
+            }
+        }
+    }
+
+    for (uint32_t slot = (uint32_t)WS2812_RESET_SLOTS; slot != 0U; slot--)
+    {
+        WS2812_SPI_APPEND3(0U);
+    }
+
+    if (used != 0U)
+    {
+        *out++ = (uint8_t)(acc << (8U - used));
+    }
+
+#undef WS2812_SPI_APPEND3
+
+    return HAL_SPI_Transmit(spi, ws2812_spi_data, out_bytes,
+                            (uint32_t)WS2812_SPI_TIMEOUT_MS);
 }
 #endif
 

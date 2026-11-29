@@ -98,6 +98,42 @@ The application must configure timer, GPIO AF, DMA channel, DMA clock and IRQ. I
 - Initialization does not call `HAL_GPIO_Init`, `HAL_DMA_Init` or enable NVIC.
 - The runtime object does not require compile-time timer or DMA handle symbols.
 
+## SPI no-DMA fallback
+
+```text
+WS2812_ENABLE_SPI_FALLBACK=1
+```
+
+Adds:
+
+```c
+void WS2812_InitSPI(uint16_t led_count);
+HAL_StatusTypeDef WS2812_SendSPI(SPI_HandleTypeDef *spi);
+```
+
+The SPI transport uses the same cached LED data but does not use the timer, DMA or DMA interrupt. It calls blocking `HAL_SPI_Transmit()`.
+
+| Setting | Required |
+|---|---|
+| SPI role | Master |
+| Data size | 8-bit |
+| Bit order | MSB first |
+| Clock mode | CPOL=0, CPHA=0 |
+| Clock | 2.4 MHz |
+| MOSI | LED data input |
+| SCK | Not connected to the LED |
+| DMA | Disabled |
+
+Each WS2812B bit is encoded as three SPI bits: `100` for 0 and `110` for 1. Leading and reset slots are encoded as zero bits.
+
+| Macro | Default | Description |
+|---|---:|---|
+| `WS2812_SPI_TIMEOUT_MS` | 20 | Timeout passed to `HAL_SPI_Transmit()` |
+
+The SPI path needs `stm32xx_hal_spi.c` and a suitable SPI clock. Its static transmit buffer is `ceil((leading + 24*MAX_LEDS + reset) * 3 / 8)` bytes when the fallback is compiled.
+
+Do not use `Send()` and `SendSPI()` concurrently. `InitSPI()` does not initialize timer/DMA hardware.
+
 ## Encoding
 
 | Macro | Default | Description |

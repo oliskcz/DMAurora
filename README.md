@@ -1,6 +1,6 @@
 # DMAurora
 
-A generic WS2812B library for STM32 microcontrollers. It uses one timer channel and DMA to generate the LED data stream. The driver is written in C99 for STM32 HAL projects and is not an Arduino library.
+A generic WS2812B library for STM32 microcontrollers. The standard path uses one timer channel and DMA. An optional blocking SPI path supports systems without DMA. The driver is written in C99 for STM32 HAL projects and is not an Arduino library.
 
 STM32C0 and STM32G0 are the configurations tested in this repository. Other STM32 families can use the same driver with the timer, DMA and GPIO setup for their device.
 
@@ -19,7 +19,8 @@ STM32C0 and STM32G0 are the configurations tested in this repository. Other STM3
 | Tested configurations | STM32C031 and STM32G071 |
 | Framework | STM32 HAL, not Arduino |
 | Timer | TIM3 by default; another PWM timer through runtime handles |
-| DMA | Timer update request |
+| DMA | Timer update request for the standard path |
+| No-DMA transport | Optional blocking SPI fallback |
 | Compiler | C99; tested with GCC 13.3.1 and 14.3.1 |
 | LEDs | WS2812B-compatible, 3 bytes per pixel, 800 kHz |
 
@@ -376,6 +377,8 @@ When set to 0, CubeMX/MSP must provide that setup.
 | `WS2812_Example1_SPEED` | 10 | Demo delay is `50 / speed` ms |
 | `WS2812_ENABLE_LEGACY_INIT` | 1 | Compile `WS2812_InitDefault()` |
 | `WS2812_ENABLE_RUNTIME_HANDLES` | 0 | Compile runtime handle API |
+| `WS2812_ENABLE_SPI_FALLBACK` | 0 | Compile the no-DMA SPI transport |
+| `WS2812_SPI_TIMEOUT_MS` | 20 | SPI polling timeout |
 
 The full option list, limits and interactions are in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
@@ -401,6 +404,51 @@ WS2812_Init(4);
 
 In a runtime-handle build, `WS2812_Init(count)` before `InitWithHandles()` reports an error.
 
+## No-DMA SPI fallback
+
+The standard driver uses timer PWM and DMA. A separate blocking SPI transport is available when DMA is unavailable. It uses the same cached LED data and does not change the DMA path.
+
+A per-bit timer interrupt is not used because an 800 kHz slot gives only 10 CPU cycles per bit on an 8 MHz Cortex-M0+. The SPI peripheral generates the three bits per slot in hardware while the CPU performs one blocking transfer.
+
+```text
+WS2812_ENABLE_SPI_FALLBACK=1
+```
+
+```c
+WS2812_InitSPI(1);
+WS2812_SetLED(0, 0, 64, 255);
+WS2812_SendSPI(&hspi1);
+```
+
+### SPI setup
+
+| Setting | Value |
+|---|---|
+| Role | Master |
+| Data size | 8-bit |
+| Bit order | MSB first |
+| Clock polarity / phase | Mode 0 |
+| Clock | 2.4 MHz |
+| NSS | Not used by the LEDs; keep the SPI CS asserted |
+| DMA | Disabled |
+
+Each WS2812B bit is encoded as three SPI bits:
+
+```text
+WS2812B 0 -> SPI 100
+WS2812B 1 -> SPI 110
+```
+
+At 2.4 MHz, three SPI bits take 1.25 µs, matching one WS2812B slot. Connect SPI **MOSI** to the LED data input. SCK is not connected to the LED.
+
+`WS2812_InitSPI()` initializes the cached frame and active count only. It does not configure the timer, DMA, GPIO or SPI peripheral. `WS2812_SendSPI()` returns the HAL status from the blocking `HAL_SPI_Transmit()` call.
+
+The SPI path needs `stm32xx_hal_spi.c` in the project. It does not use timer or DMA interrupts, but it blocks for the full frame. The SPI clock must produce valid WS2812B bit times; verify this on the target.
+
+Both transports share the cached RGB and brightness state, but they do not share hardware setup. After `InitSPI()`, use the SPI calls. To return to DMA output, call `WS2812_Init(count)` after the timer/DMA setup exists.
+
+See [Hardware Setup](docs/HARDWARE.md#spi-no-dma-transport) for wiring and timing details.
+
 ## API
 
 ```c
@@ -422,9 +470,14 @@ void WS2812_Example1(void);
 void WS2812_InitWithHandles(TIM_HandleTypeDef *timer, uint32_t channel,
                             DMA_HandleTypeDef *dma, uint16_t led_count);
 #endif
+
+#if WS2812_ENABLE_SPI_FALLBACK
+void WS2812_InitSPI(uint16_t led_count);
+HAL_StatusTypeDef WS2812_SendSPI(SPI_HandleTypeDef *spi);
+#endif
 ```
 
-`Send()` is blocking and must run in one application context. The DMA IRQ must be enabled while it waits.
+`Send()` and `SendSPI()` are blocking and must run in one application context. The DMA IRQ must be enabled while it waits.
 
 See [docs/API.md](docs/API.md) for parameters, state behavior and failure paths.
 
@@ -437,6 +490,7 @@ See [docs/API.md](docs/API.md) for parameters, state behavior and failure paths.
 | [Brightness fade](examples/03_brightness_fade/brightness_fade.c) | Per-LED brightness |
 | [Rainbow](examples/04_rainbow/rainbow.c) | Hue palette animation |
 | [Runtime handles](examples/05_runtime_handles/runtime_handles.c) | Application timer and DMA |
+| [SPI no-DMA](examples/06_spi_no_dma/spi_no_dma.c) | Blocking SPI transport without timer DMA |
 
 Each example provides `start()` and `poll()` functions. Build settings are in [examples/README.md](examples/README.md).
 
@@ -463,6 +517,7 @@ These are compiler and emulator results, not hardware timing measurements. See [
 - `Send()` blocks and must not be called from an ISR.
 - The selected DMA interrupt must use the correct handle.
 - Low-overhead profiles require CubeMX/MSP configuration.
+- The SPI fallback needs a suitably clocked SPI peripheral and a MOSI connection to the LED data input.
 - No hardware or oscilloscope validation has been performed in this repository.
 
 ## Documentation

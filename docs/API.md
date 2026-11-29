@@ -29,6 +29,11 @@ void WS2812_Example1(void);                       /* WS2812_ENABLE_HUETORGB != 0
 void WS2812_InitWithHandles(TIM_HandleTypeDef *timer, uint32_t channel,
                             DMA_HandleTypeDef *dma, uint16_t led_count);
 #endif
+
+#if WS2812_ENABLE_SPI_FALLBACK
+void WS2812_InitSPI(uint16_t led_count);
+HAL_StatusTypeDef WS2812_SendSPI(SPI_HandleTypeDef *spi);
+#endif
 ```
 
 ## `WS2812_Init`
@@ -151,6 +156,54 @@ By default, an unchanged frame is still transmitted but not re-encoded. `WS2812_
 
 A missing DMA interrupt can block indefinitely unless `WS2812_SEND_TIMEOUT_MARGIN_MS` is configured.
 
+## `WS2812_InitSPI`
+
+```c
+void WS2812_InitSPI(uint16_t led_count);
+```
+
+Available when `WS2812_ENABLE_SPI_FALLBACK=1`.
+
+Initializes the shared cached frame for the blocking SPI transport. It validates the count, resets all brightness values to 255, selects the active count, and preserves cached RGB values. It does not configure or touch the timer, DMA, GPIO or SPI peripheral.
+
+Use this when the application will call `WS2812_SendSPI()` instead of `WS2812_Send()`.
+
+## `WS2812_SendSPI`
+
+```c
+HAL_StatusTypeDef WS2812_SendSPI(SPI_HandleTypeDef *spi);
+```
+
+Available when `WS2812_ENABLE_SPI_FALLBACK=1`.
+
+Encodes the cached frame into SPI bits and calls the blocking `HAL_SPI_Transmit()` function. This transport avoids timer interrupts and DMA; at 800 kHz a per-bit timer interrupt leaves only 10 CPU cycles per slot on an 8 MHz Cortex-M0+.
+
+SPI configuration:
+
+| Setting | Value |
+|---|---|
+| Master | Yes |
+| Data size | 8-bit |
+| Bit order | MSB first |
+| Mode | CPOL=0, CPHA=0 |
+| Clock | 2.4 MHz |
+| DMA | Not used |
+
+Encoding:
+
+```text
+WS2812B zero -> 100
+WS2812B one  -> 110
+```
+
+Connect MOSI to the LED data input. SCK is not used by the LED. The trailing reset slots and leading slots are encoded as zero SPI bits, so the full timing is preserved in the SPI byte stream.
+
+Returns `HAL_OK` on a successful SPI transfer. Returns `HAL_ERROR` for a null SPI handle or when the driver has no active frame. Returns `HAL_BUSY` if a DMA frame is in progress when the busy guard is enabled. Other HAL SPI status values are passed through.
+
+The transfer blocks for the frame duration. It does not use timer DMA, timer interrupts or the DMA IRQ. Do not call it concurrently with `WS2812_Send()`.
+
+The transports share cached RGB/brightness state but not hardware setup. After `WS2812_InitSPI()`, use the SPI calls. Before returning to `WS2812_Send()`, initialize the timer/DMA path with `WS2812_Init(count)`.
+
 ## `WS2812_InitDefault`
 
 ```c
@@ -193,6 +246,10 @@ The delay is `50 / WS2812_Example1_SPEED` milliseconds. Available with `WS2812_E
 | `SetLED()` | Updated | Unchanged | Unchanged | Unchanged |
 | `SetBrightness()` | Unchanged | Updated | Unchanged | Unchanged |
 | `Send()` | Unchanged | Unchanged | Unchanged | Unchanged |
+| `InitSPI(count)` | Preserved | Set to 255 | Updated | Not used |
+| `SendSPI()` | Unchanged | Unchanged | Unchanged | Not used |
+
+`WS2812_InitSPI()` applies the same cached-frame state changes as `WS2812_Init()` but does not initialize timer or DMA hardware. `WS2812_SendSPI()` does not modify the cached frame.
 
 ## Error handling
 
@@ -205,9 +262,10 @@ The driver returns without continuing if `Error_Handler()` returns, but STM32 pr
 - Keep the selected timer and DMA channel owned by this driver.
 - Do not call `Send()` from an interrupt.
 - Do not call `Init()` during `Send()`.
-- Do not update cached colours from another context during `Send()`.
-- Enable the DMA IRQ and wake source needed by the frame wait.
+- Do not update cached colours from another context during `Send()` or `SendSPI()`.
+- Do not mix `Send()` and `SendSPI()` concurrently.
+- Enable the DMA IRQ and wake source needed by the DMA frame wait.
 
 ## Version
 
-`WS2812_API_VERSION` is 3 for runtime counts and optional runtime handles.
+`WS2812_API_VERSION` is 4 for runtime counts, optional runtime handles and the optional SPI no-DMA transport.

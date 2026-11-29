@@ -24,6 +24,11 @@ void WS2812_Send(void);
 void WS2812_InitWithHandles(TIM_HandleTypeDef *timer, uint32_t channel,
                             DMA_HandleTypeDef *dma, uint16_t led_count);
 #endif
+
+#if WS2812_ENABLE_SPI_FALLBACK
+void WS2812_InitSPI(uint16_t led_count);
+HAL_StatusTypeDef WS2812_SendSPI(SPI_HandleTypeDef *spi);
+#endif
 ```
 
 Optional legacy and Hue helpers:
