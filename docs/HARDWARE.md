@@ -1,5 +1,7 @@
 # Hardware setup
 
+The driver is generic across STM32 HAL families. STM32C0 and STM32G0 are the tested configurations. Other STM32 devices use the same requirements with their own timer, DMA, GPIO and interrupt mapping.
+
 The driver generates one WS2812B slot per timer update. DMA writes the next compare value into the timer CCR register.
 
 ```text

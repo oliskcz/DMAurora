@@ -81,22 +81,8 @@ CPU encoder work is much shorter than the DMA frame. Profile instruction differe
 
 With whole-project LTO, the Fastest direct link measured approximately 1,544 B flash and 768 B BSS. LTO changes object boundaries and build assumptions, so it is reported only as a complete-firmware result.
 
-## Reproducing
-
-The harness is under [`../bench/`](../bench/README.md).
-
-```powershell
-python bench\build.py --suite new --gcc 14
-python bench\measure.py bench\out\build_new_gcc14.json
-python bench\matrix.py --gcc 14 --frames 1006
-python bench\matrix.py --gcc 13 --frames 1006
-python bench\summarize.py
-```
-
-The full engineering report is in [OPTIMIZATION.md](../OPTIMIZATION.md).
-
 ## Verification status
 
-Final matrix: 46 entries on each compiler, including 34 builds with 1,006 DMA streams each. It covers GCC 13.3.1 and 14.3.1, C0 and G0 HAL projects, halfword and byte DMA, direct and HAL start, leading/reset variations, runtime handles, invalid configurations and C++ compilation.
+The recorded verification used GCC 13.3.1 and 14.3.1 with the C0 and G0 HAL projects. It covered halfword and byte DMA, direct and HAL start, leading/reset variations, runtime handles, invalid configurations and C++ compilation.
 
 No physical board, LED strip, logic analyzer or oscilloscope was used. Electrical timing and mixed-width DMA behavior still require target validation.

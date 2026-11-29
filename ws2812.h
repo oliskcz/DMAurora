@@ -8,8 +8,10 @@
 #endif
 
 /*
- * Unified WS2812B driver for STM32C0 / STM32G0 (Cortex-M0+), TIMx update-DMA
- * PWM generation.  The original setters/demo are retained and Init adds a
+ * WS2812B driver for STM32 microcontrollers using TIMx update-DMA PWM
+ * generation.  STM32C0 and STM32G0 are the verified configurations; other
+ * STM32 families use the same API with their own timer/DMA/GPIO setup.
+ * The original setters/demo are retained and Init adds a
  * runtime chain-length argument (use InitDefault for legacy source callers):
  *
  *   WS2812_Init

@@ -1,5 +1,7 @@
 # DMAurora documentation
 
+DMA-driven WS2812B library for STM32 microcontrollers. STM32C0 and STM32G0 are the tested configurations.
+
 - [Getting Started](GETTING_STARTED.md): CubeMX timer, DMA, IRQ and first frame.
 - [API Reference](API.md): functions, parameters, state changes and failure behavior.
 - [Configuration](CONFIGURATION.md): compile options, timing values and profiles.

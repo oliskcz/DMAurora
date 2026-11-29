@@ -1,6 +1,6 @@
 # Examples
 
-Five small, copyable application modules for the WS2812B STM32C0/G0 driver.
+Five small, copyable application modules for the STM32 WS2812B library. They use the tested C0/G0 build settings; other STM32 families use their own timer and DMA names.
 
 These are **application modules**, not complete CubeMX projects. Each provides a `start()` and a nonblocking `poll()` function so you can keep the generated clock, GPIO, timer and DMA initialization.
 

@@ -1,6 +1,8 @@
 # DMAurora
 
-A WS2812B driver for STM32C0 and STM32G0. It uses one timer channel and DMA to generate the LED data stream. The driver is written in C99 for STM32 HAL projects and is not an Arduino library.
+A generic WS2812B library for STM32 microcontrollers. It uses one timer channel and DMA to generate the LED data stream. The driver is written in C99 for STM32 HAL projects and is not an Arduino library.
+
+STM32C0 and STM32G0 are the configurations tested in this repository. Other STM32 families can use the same driver with the timer, DMA and GPIO setup for their device.
 
 - 800 kHz WS2812B output
 - Runtime LED count
@@ -9,18 +11,19 @@ A WS2812B driver for STM32C0 and STM32G0. It uses one timer channel and DMA to g
 - No heap and no dynamic allocation
 - GRB wire order generated from the RGB API
 
-## Compatibility
+## STM32 compatibility and tested configurations
 
 | Item | Supported |
 |---|---|
-| MCU | STM32C031, STM32G071 |
+| MCU family | STM32 with STM32 HAL |
+| Tested configurations | STM32C031 and STM32G071 |
 | Framework | STM32 HAL, not Arduino |
 | Timer | TIM3 by default; another PWM timer through runtime handles |
 | DMA | Timer update request |
 | Compiler | C99; tested with GCC 13.3.1 and 14.3.1 |
 | LEDs | WS2812B-compatible, 3 bytes per pixel, 800 kHz |
 
-The C0 project uses TIM3 CH3. The G0 project uses TIM3 CH4. Both use a timer update DMA channel.
+The tested C0 configuration uses TIM3 CH3. The tested G0 configuration uses TIM3 CH4. Both use a timer update DMA channel. Other STM32 families require the corresponding timer, DMA, GPIO alternate function and interrupt setup.
 
 ## Installation
 
@@ -155,7 +158,7 @@ void DMA1_Ch4_7_DMAMUX1_OVR_IRQHandler(void)
 
 The handle passed to `HAL_DMA_IRQHandler()` must match `WS2812_DMA_HANDLE`.
 
-Put the handler in the project’s generated interrupt file (`stm32c0xx_it.c` or `stm32g0xx_it.c`) or call it from the existing vector. Do not define the same IRQ handler twice.
+Put the handler in the project’s generated `stm32XX_it.c` (`stm32c0xx_it.c` or `stm32g0xx_it.c` in the tested projects) or call it from the existing vector. Do not define the same IRQ handler twice.
 
 If CubeMX generated a different DMA handle or channel, override all three related macros:
 
@@ -190,6 +193,8 @@ WS2812_DMA_IRQ=DMA1_Channel1_IRQn
 ```
 
 The 48 MHz defaults are compares 18/36. Change them when the timer clock differs.
+
+The C0 and G0 blocks above are the tested reference configurations. Other STM32 families follow the same steps with their own timer instance, channel, DMA handle, DMA instance, IRQ and GPIO alternate function.
 
 ### 4. Connect the LED
 
@@ -447,7 +452,7 @@ GCC 14.3.1, Cortex-M0+, `-Os`. Instructions are for the two-LED animated benchma
 | Balanced direct, MAX=4 | 704 B | 378 B | 282.06 |
 | Fastest direct, MAX=8 | 804 B | 590 B | 260.10 |
 
-These are emulator results, not hardware timing measurements. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for RAM, stack and test details.
+These are compiler and emulator results, not hardware timing measurements. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for RAM and stack details.
 
 ## Limitations
 

@@ -1,6 +1,6 @@
 # Getting started
 
-This guide assumes an STM32CubeMX project using the STM32C0 or STM32G0 HAL. The driver does not initialize the timer for you, and it is not an Arduino library.
+This guide assumes an STM32CubeMX project using the STM32 HAL. STM32C0 and STM32G0 are the configurations tested in this repository; other STM32 families use the same steps with their own timer, DMA and pin definitions. The driver does not initialize the timer for you, and it is not an Arduino library.
 
 ## 1. Add the source files
 
@@ -133,6 +133,8 @@ WS2812_DMA_HANDLE=hdma_tim3_up
 WS2812_DMA_INSTANCE=DMA1_Channel1
 WS2812_DMA_IRQ=DMA1_Channel1_IRQn
 ```
+
+The C0 and G0 blocks above are the tested reference configurations. Other STM32 families use their own timer instance, channel, DMA handle, DMA instance, IRQ and GPIO alternate function.
 
 For first hardware bring-up, omit `WS2812_PROFILE_BALANCED`. The safe default uses HAL start/stop, validates the timer and initializes GPIO/DMA itself.
 
