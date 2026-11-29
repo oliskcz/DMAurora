@@ -1,0 +1,865 @@
+[
+  {
+    "tag": "new_safe",
+    "driver": "optimized",
+    "defines": [],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe-driver.o",
+    "driver_size": {
+      "text": 1394,
+      "data": 0,
+      "bss": 1017,
+      "flash": 1394,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1394\t      0\t   1017\t   2411\t    96b\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe-driver.o\n"
+    },
+    "stack": {
+      "init": 40,
+      "send": 32,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:291:39:WS2812_EncodeFrame\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:626:39:WS2812_GPIO_Config\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:328:13:WS2812_DMA_Error\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t40\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:873:6:WS2812_InitDefault\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1118:6:HueToRGB\t12\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1144:6:WS2812_Example1\t40\tstatic\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe-fw.elf",
+    "fw_size": {
+      "text": 3912,
+      "data": 12,
+      "bss": 1192,
+      "flash": 3924,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   3912\t     12\t   1192\t   5116\t   13fc\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_compact",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_COMPACT"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact-driver.o",
+    "driver_size": {
+      "text": 1078,
+      "data": 0,
+      "bss": 591,
+      "flash": 1078,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1078\t      0\t    591\t   1669\t    685\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact-driver.o\n"
+    },
+    "stack": {
+      "init": 24,
+      "send": 32,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:626:39:WS2812_GPIO_Config\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:873:6:WS2812_InitDefault\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1118:6:HueToRGB\t12\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1144:6:WS2812_Example1\t40\tstatic\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact-fw.elf",
+    "fw_size": {
+      "text": 2812,
+      "data": 12,
+      "bss": 768,
+      "flash": 2824,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2812\t     12\t    768\t   3592\t    e08\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_compact_byte",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_COMPACT",
+      "WS2812_USE_BYTE_DMA=1"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_byte.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_byte-driver.o",
+    "driver_size": {
+      "text": 1086,
+      "data": 0,
+      "bss": 319,
+      "flash": 1086,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1086\t      0\t    319\t   1405\t    57d\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_byte-driver.o\n"
+    },
+    "stack": {
+      "init": 24,
+      "send": 32,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:229:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:626:39:WS2812_GPIO_Config\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:873:6:WS2812_InitDefault\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1118:6:HueToRGB\t12\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1144:6:WS2812_Example1\t40\tstatic\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_byte-fw.elf",
+    "fw_size": {
+      "text": 2820,
+      "data": 12,
+      "bss": 496,
+      "flash": 2832,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2820\t     12\t    496\t   3328\t    d00\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_byte-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_fastest",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_FASTEST"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest-driver.o",
+    "driver_size": {
+      "text": 804,
+      "data": 0,
+      "bss": 590,
+      "flash": 804,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    804\t      0\t    590\t   1394\t    572\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 32,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest-fw.elf",
+    "fw_size": {
+      "text": 2140,
+      "data": 12,
+      "bss": 764,
+      "flash": 2152,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2140\t     12\t    764\t   2916\t    b64\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_fastest_fixed2",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_FASTEST",
+      "WS2812_FIXED_LED_COUNT=2"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_fixed2.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_fixed2-driver.o",
+    "driver_size": {
+      "text": 764,
+      "data": 0,
+      "bss": 270,
+      "flash": 764,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    764\t      0\t    270\t   1034\t    40a\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_fixed2-driver.o\n"
+    },
+    "stack": {
+      "init": 8,
+      "send": 24,
+      "max": 32,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_fixed2-fw.elf",
+    "fw_size": {
+      "text": 2100,
+      "data": 12,
+      "bss": 444,
+      "flash": 2112,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2100\t     12\t    444\t   2556\t    9fc\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_fixed2-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_smallest",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_SMALLEST"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest-driver.o",
+    "driver_size": {
+      "text": 636,
+      "data": 0,
+      "bss": 590,
+      "flash": 636,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    636\t      0\t    590\t   1226\t    4ca\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest-fw.elf",
+    "fw_size": {
+      "text": 1972,
+      "data": 12,
+      "bss": 764,
+      "flash": 1984,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1972\t     12\t    764\t   2748\t    abc\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_smallest_byte",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_SMALLEST",
+      "WS2812_USE_BYTE_DMA=1"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest_byte.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest_byte-driver.o",
+    "driver_size": {
+      "text": 640,
+      "data": 0,
+      "bss": 318,
+      "flash": 640,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    640\t      0\t    318\t    958\t    3be\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest_byte-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:229:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest_byte-fw.elf",
+    "fw_size": {
+      "text": 1976,
+      "data": 12,
+      "bss": 492,
+      "flash": 1988,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1976\t     12\t    492\t   2480\t    9b0\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_smallest_byte-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_fastest_lto",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_FASTEST"
+    ],
+    "lto": true,
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_lto.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_lto-driver.o",
+    "driver_size": {
+      "text": 0,
+      "data": 0,
+      "bss": 0,
+      "flash": 0,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n      0\t      0\t      0\t      0\t      0\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_lto-driver.o\n"
+    },
+    "stack": {
+      "init": null,
+      "send": null,
+      "max": 0,
+      "raw": ""
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_lto-fw.elf",
+    "fw_size": {
+      "text": 1544,
+      "data": 0,
+      "bss": 768,
+      "flash": 1544,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1544\t      0\t    768\t   2312\t    908\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_lto-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_fastest_hal",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_FASTEST",
+      "WS2812_USE_DIRECT_TIM_START=0"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal-driver.o",
+    "driver_size": {
+      "text": 764,
+      "data": 0,
+      "bss": 590,
+      "flash": 764,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    764\t      0\t    590\t   1354\t    54a\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 32,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal-fw.elf",
+    "fw_size": {
+      "text": 2520,
+      "data": 12,
+      "bss": 764,
+      "flash": 2532,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2520\t     12\t    764\t   3296\t    ce0\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_fastest_hal_fixed2",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_FASTEST",
+      "WS2812_USE_DIRECT_TIM_START=0",
+      "WS2812_FIXED_LED_COUNT=2"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_fixed2.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_fixed2-driver.o",
+    "driver_size": {
+      "text": 724,
+      "data": 0,
+      "bss": 270,
+      "flash": 724,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    724\t      0\t    270\t    994\t    3e2\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_fixed2-driver.o\n"
+    },
+    "stack": {
+      "init": 8,
+      "send": 24,
+      "max": 32,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_fixed2-fw.elf",
+    "fw_size": {
+      "text": 2480,
+      "data": 12,
+      "bss": 444,
+      "flash": 2492,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2480\t     12\t    444\t   2936\t    b78\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_fixed2-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_balanced",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_BALANCED"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced-driver.o",
+    "driver_size": {
+      "text": 672,
+      "data": 0,
+      "bss": 590,
+      "flash": 672,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    672\t      0\t    590\t   1262\t    4ee\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced-fw.elf",
+    "fw_size": {
+      "text": 2428,
+      "data": 12,
+      "bss": 764,
+      "flash": 2440,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2428\t     12\t    764\t   3204\t    c84\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_balanced_nibble",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_SMALLEST",
+      "WS2812_ENCODER_NIBBLE_LUT=1",
+      "WS2812_USE_DIRECT_TIM_START=0"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_nibble.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_nibble-driver.o",
+    "driver_size": {
+      "text": 764,
+      "data": 0,
+      "bss": 590,
+      "flash": 764,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    764\t      0\t    590\t   1354\t    54a\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_nibble-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 32,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_nibble-fw.elf",
+    "fw_size": {
+      "text": 2520,
+      "data": 12,
+      "bss": 764,
+      "flash": 2532,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2520\t     12\t    764\t   3296\t    ce0\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_nibble-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_compact_hal",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_COMPACT",
+      "WS2812_USE_DIRECT_TIM_START=0"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_hal.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_hal-driver.o",
+    "driver_size": {
+      "text": 1038,
+      "data": 0,
+      "bss": 591,
+      "flash": 1038,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1038\t      0\t    591\t   1629\t    65d\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_hal-driver.o\n"
+    },
+    "stack": {
+      "init": 24,
+      "send": 32,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:626:39:WS2812_GPIO_Config\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:873:6:WS2812_InitDefault\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1118:6:HueToRGB\t12\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:1144:6:WS2812_Example1\t40\tstatic\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_hal-fw.elf",
+    "fw_size": {
+      "text": 3192,
+      "data": 12,
+      "bss": 768,
+      "flash": 3204,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   3192\t     12\t    768\t   3972\t    f84\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_compact_hal-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_balanced_clear2",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_SMALLEST",
+      "WS2812_ENCODER_UNROLL=1",
+      "WS2812_USE_DIRECT_TIM_START=0",
+      "WS2812_INIT_CLEAR_UNROLL=2"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_clear2.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_clear2-driver.o",
+    "driver_size": {
+      "text": 720,
+      "data": 0,
+      "bss": 590,
+      "flash": 720,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    720\t      0\t    590\t   1310\t    51e\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_clear2-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:205:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:286:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:485:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:646:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:658:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:682:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:702:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    }
+  },
+  {
+    "tag": "new_balanced_lean",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_SMALLEST",
+      "WS2812_ENCODER_UNROLL=1",
+      "WS2812_USE_DIRECT_TIM_START=0",
+      "WS2812_INIT_CLEAR_UNROLL=2",
+      "WS2812_ASSUME_INITIALIZED=1",
+      "WS2812_ENABLE_DSB=0"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_lean.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_lean-driver.o",
+    "driver_size": {
+      "text": 720,
+      "data": 0,
+      "bss": 590,
+      "flash": 720,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    720\t      0\t    590\t   1310\t    51e\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_lean-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 32,
+      "max": 32,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:205:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:286:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:485:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:646:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:658:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:682:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:702:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\n"
+    }
+  },
+  {
+    "tag": "new_fastest_hal_lean_fixed2",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_FASTEST",
+      "WS2812_USE_DIRECT_TIM_START=0",
+      "WS2812_FIXED_LED_COUNT=2",
+      "WS2812_INIT_CLEAR_UNROLL=2",
+      "WS2812_ASSUME_INITIALIZED=1",
+      "WS2812_ENABLE_DSB=0"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_lean_fixed2.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_lean_fixed2-driver.o",
+    "driver_size": {
+      "text": 712,
+      "data": 0,
+      "bss": 270,
+      "flash": 712,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    712\t      0\t    270\t    982\t    3d6\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_lean_fixed2-driver.o\n"
+    },
+    "stack": {
+      "init": 8,
+      "send": 24,
+      "max": 32,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_lean_fixed2-fw.elf",
+    "fw_size": {
+      "text": 2468,
+      "data": 12,
+      "bss": 444,
+      "flash": 2480,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2468\t     12\t    444\t   2924\t    b6c\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_fastest_hal_lean_fixed2-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_balanced_frame",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_SMALLEST",
+      "WS2812_ENCODER_UNROLL=1",
+      "WS2812_ENCODER_FRAME=1",
+      "WS2812_USE_DIRECT_TIM_START=0"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame-driver.o",
+    "driver_size": {
+      "text": 740,
+      "data": 0,
+      "bss": 590,
+      "flash": 740,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    740\t      0\t    590\t   1330\t    532\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 16,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:265:39:WS2812_EncodeFrame\t40\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:286:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:485:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:646:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:658:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:682:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:702:6:WS2812_Send\t16\tstatic,ignoring_inline_asm\n"
+    }
+  },
+  {
+    "tag": "new_safe_frame2",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_ENCODER_FRAME=2"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2-driver.o",
+    "driver_size": {
+      "text": 1398,
+      "data": 0,
+      "bss": 1017,
+      "flash": 1398,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1398\t      0\t   1017\t   2415\t    96f\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2-driver.o\n"
+    },
+    "stack": {
+      "init": 40,
+      "send": 32,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:205:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:265:39:WS2812_EncodeFrame\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:473:39:WS2812_GPIO_Config\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:286:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:302:13:WS2812_DMA_Error\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:485:6:WS2812_Init\t40\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:646:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:652:6:WS2812_InitDefault\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:658:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:682:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:702:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:897:6:HueToRGB\t12\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Example1\t40\tstatic\n"
+    }
+  },
+  {
+    "tag": "new_balanced_frame2",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_BALANCED",
+      "WS2812_ENCODER_FRAME=2"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame2.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame2-driver.o",
+    "driver_size": {
+      "text": 684,
+      "data": 0,
+      "bss": 590,
+      "flash": 684,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    684\t      0\t    590\t   1274\t    4fa\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame2-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 16,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:291:39:WS2812_EncodeFrame\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t16\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame2-fw.elf",
+    "fw_size": {
+      "text": 2440,
+      "data": 12,
+      "bss": 764,
+      "flash": 2452,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2440\t     12\t    764\t   3216\t    c90\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_frame2-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_safe_frame2_clear4",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_ENCODER_FRAME=2",
+      "WS2812_INIT_CLEAR_UNROLL=4"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2_clear4.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2_clear4-driver.o",
+    "driver_size": {
+      "text": 1394,
+      "data": 0,
+      "bss": 1017,
+      "flash": 1394,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1394\t      0\t   1017\t   2411\t    96b\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2_clear4-driver.o\n"
+    },
+    "stack": {
+      "init": 40,
+      "send": 32,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:205:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:265:39:WS2812_EncodeFrame\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:473:39:WS2812_GPIO_Config\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:286:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:302:13:WS2812_DMA_Error\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:485:6:WS2812_Init\t40\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:646:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:652:6:WS2812_InitDefault\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:658:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:682:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:702:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:897:6:HueToRGB\t12\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Example1\t40\tstatic\n"
+    }
+  },
+  {
+    "tag": "new_safe_frame2_clear8",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_ENCODER_FRAME=2",
+      "WS2812_INIT_CLEAR_UNROLL=8"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2_clear8.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2_clear8-driver.o",
+    "driver_size": {
+      "text": 1394,
+      "data": 0,
+      "bss": 1017,
+      "flash": 1394,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1394\t      0\t   1017\t   2411\t    96b\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_safe_frame2_clear8-driver.o\n"
+    },
+    "stack": {
+      "init": 40,
+      "send": 32,
+      "max": 40,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:205:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:265:39:WS2812_EncodeFrame\t24\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:473:39:WS2812_GPIO_Config\t32\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:286:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:302:13:WS2812_DMA_Error\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:485:6:WS2812_Init\t40\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:646:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:652:6:WS2812_InitDefault\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:658:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:682:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:702:6:WS2812_Send\t32\tstatic,ignoring_inline_asm\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:897:6:HueToRGB\t12\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Example1\t40\tstatic\n"
+    }
+  },
+  {
+    "tag": "new_g0_balanced",
+    "driver": "optimized",
+    "device": "g0",
+    "core_hz": 64000000,
+    "arr": 79,
+    "channel": 4,
+    "defines": [
+      "WS2812_PROFILE_BALANCED",
+      "WS2812_PWM_HIGH_0=24",
+      "WS2812_PWM_HIGH_1=48",
+      "WS2812_TIM_CHANNEL=TIM_CHANNEL_4",
+      "WS2812_DMA_HANDLE=hdma_tim3_up",
+      "WS2812_DMA_INSTANCE=DMA1_Channel7",
+      "WS2812_DMA_IRQ=DMA1_Ch4_7_DMAMUX1_OVR_IRQn",
+      "BENCH_DMA_UP=1"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_g0_balanced.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_g0_balanced-driver.o",
+    "driver_size": {
+      "text": 672,
+      "data": 0,
+      "bss": 590,
+      "flash": 672,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    672\t      0\t    590\t   1262\t    4ee\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_g0_balanced-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_g0_balanced-fw.elf",
+    "fw_size": {
+      "text": 2472,
+      "data": 12,
+      "bss": 764,
+      "flash": 2484,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2472\t     12\t    764\t   3248\t    cb0\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_g0_balanced-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_balanced_direct_max4",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_BALANCED",
+      "WS2812_USE_DIRECT_TIM_START=1",
+      "WS2812_MAX_LEDS=4"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4-driver.o",
+    "driver_size": {
+      "text": 704,
+      "data": 0,
+      "bss": 378,
+      "flash": 704,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    704\t      0\t    378\t   1082\t    43a\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4-fw.elf",
+    "fw_size": {
+      "text": 2040,
+      "data": 12,
+      "bss": 552,
+      "flash": 2052,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2040\t     12\t    552\t   2604\t    a2c\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_balanced_direct_max2",
+    "driver": "optimized",
+    "defines": [
+      "WS2812_PROFILE_BALANCED",
+      "WS2812_USE_DIRECT_TIM_START=1",
+      "WS2812_MAX_LEDS=2"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max2.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max2-driver.o",
+    "driver_size": {
+      "text": 700,
+      "data": 0,
+      "bss": 272,
+      "flash": 700,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    700\t      0\t    272\t    972\t    3cc\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max2-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max2-fw.elf",
+    "fw_size": {
+      "text": 2036,
+      "data": 12,
+      "bss": 444,
+      "flash": 2048,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2036\t     12\t    444\t   2492\t    9bc\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max2-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_balanced_direct_max4_one",
+    "driver": "optimized",
+    "active_leds": 1,
+    "defines": [
+      "WS2812_PROFILE_BALANCED",
+      "WS2812_USE_DIRECT_TIM_START=1",
+      "WS2812_MAX_LEDS=4"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4_one.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4_one-driver.o",
+    "driver_size": {
+      "text": 704,
+      "data": 0,
+      "bss": 378,
+      "flash": 704,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    704\t      0\t    378\t   1082\t    43a\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4_one-driver.o\n"
+    },
+    "stack": {
+      "init": 16,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:861:6:WS2812_Init\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4_one-fw.elf",
+    "fw_size": {
+      "text": 2040,
+      "data": 12,
+      "bss": 552,
+      "flash": 2052,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2040\t     12\t    552\t   2604\t    a2c\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_balanced_direct_max4_one-fw.elf\n"
+    }
+  },
+  {
+    "tag": "new_runtime_balanced_max4",
+    "driver": "optimized",
+    "channel": 3,
+    "defines": [
+      "WS2812_PROFILE_BALANCED",
+      "WS2812_ENABLE_RUNTIME_HANDLES=1",
+      "WS2812_MAX_LEDS=4",
+      "BENCH_RUNTIME_HANDLES=1"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_balanced_max4.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_balanced_max4-driver.o",
+    "driver_size": {
+      "text": 860,
+      "data": 0,
+      "bss": 390,
+      "flash": 860,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    860\t      0\t    390\t   1250\t    4e2\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_balanced_max4-driver.o\n"
+    },
+    "stack": {
+      "init": 8,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:638:13:WS2812_InitCommon.constprop\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:826:6:WS2812_Init\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:842:6:WS2812_InitWithHandles\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    }
+  },
+  {
+    "tag": "new_runtime_tim1_one",
+    "driver": "optimized",
+    "active_leds": 1,
+    "channel": 1,
+    "defines": [
+      "WS2812_PROFILE_BALANCED",
+      "WS2812_ENABLE_RUNTIME_HANDLES=1",
+      "WS2812_MAX_LEDS=4",
+      "WS2812_TIM_CHANNEL=TIM_CHANNEL_1",
+      "BENCH_RUNTIME_HANDLES=1"
+    ],
+    "gcc": "14",
+    "driver_dir": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B",
+    "elf": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_tim1_one.elf",
+    "driver_o": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_tim1_one-driver.o",
+    "driver_size": {
+      "text": 860,
+      "data": 0,
+      "bss": 390,
+      "flash": 860,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    860\t      0\t    390\t   1250\t    4e2\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_tim1_one-driver.o\n"
+    },
+    "stack": {
+      "init": 8,
+      "send": 24,
+      "max": 24,
+      "raw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:231:19:WS2812_EncodeLED\t20\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:312:13:WS2812_DMA_TransferComplete\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:638:13:WS2812_InitCommon.constprop\t16\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:826:6:WS2812_Init\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:842:6:WS2812_InitWithHandles\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:867:10:WS2812_GetLedCount\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:879:6:WS2812_SetLED\t8\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:903:6:WS2812_SetBrightness\t0\tstatic\nC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\ws2812.c:923:6:WS2812_Send\t24\tstatic,ignoring_inline_asm\n"
+    },
+    "fw": "C:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_tim1_one-fw.elf",
+    "fw_size": {
+      "text": 2532,
+      "data": 12,
+      "bss": 488,
+      "flash": 2544,
+      "size_raw": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2532\t     12\t    488\t   3032\t    bd8\tC:\\Users\\Oliver Zoller\\Documents\\Lyrion\\Lyrion-Code\\STM32-Lib\\Optimized\\WS2812B\\bench\\out\\new_runtime_tim1_one-fw.elf\n"
+    }
+  }
+]

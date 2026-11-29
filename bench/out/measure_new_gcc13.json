@@ -1,0 +1,629 @@
+{
+  "new_safe_gcc13": {
+    "single_frame": {
+      "frames": 1,
+      "driver_total": 752,
+      "driver_per_frame": 752.0,
+      "all_instructions": 942,
+      "counts": {
+        "HAL_DMA_Abort": 12,
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 44,
+        "HAL_GPIO_Init": 1,
+        "HAL_NVIC_EnableIRQ": 1,
+        "HAL_NVIC_SetPriority": 1,
+        "HAL_TIM_PWM_Start": 29,
+        "HAL_TIM_PWM_Stop": 50,
+        "WS2812_DMA_TransferComplete": 13,
+        "WS2812_EncodeFrame": 28,
+        "WS2812_EncodeLED": 174,
+        "WS2812_GPIO_Config": 15,
+        "WS2812_Init": 365,
+        "WS2812_Send": 95,
+        "WS2812_SetBrightness": 22,
+        "WS2812_SetLED": 40,
+        "bench_main": 50
+      },
+      "dma_len": 128,
+      "dma_starts": 1,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "animated_100": {
+      "frames": 100,
+      "driver_total": 35402,
+      "driver_per_frame": 354.02,
+      "all_instructions": 50756,
+      "counts": {
+        "HAL_DMA_Abort": 606,
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_GPIO_Init": 1,
+        "HAL_NVIC_EnableIRQ": 1,
+        "HAL_NVIC_SetPriority": 1,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 5000,
+        "WS2812_DMA_TransferComplete": 1300,
+        "WS2812_EncodeFrame": 2800,
+        "WS2812_EncodeLED": 17400,
+        "WS2812_GPIO_Config": 15,
+        "WS2812_Init": 365,
+        "WS2812_Send": 9500,
+        "WS2812_SetBrightness": 22,
+        "WS2812_SetLED": 4000,
+        "bench_main": 2443
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "static_100": {
+      "frames": 100,
+      "driver_total": 11147,
+      "driver_per_frame": 111.47,
+      "all_instructions": 24514,
+      "counts": {
+        "HAL_DMA_Abort": 606,
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_GPIO_Init": 1,
+        "HAL_NVIC_EnableIRQ": 1,
+        "HAL_NVIC_SetPriority": 1,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 5000,
+        "WS2812_DMA_TransferComplete": 1300,
+        "WS2812_EncodeFrame": 28,
+        "WS2812_EncodeLED": 174,
+        "WS2812_GPIO_Config": 15,
+        "WS2812_Init": 365,
+        "WS2812_Send": 9203,
+        "WS2812_SetBrightness": 22,
+        "WS2812_SetLED": 40,
+        "bench_main": 456
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "hue_256": {
+      "frames": 256,
+      "driver_total": 4820,
+      "driver_per_frame": 18.828125,
+      "all_instructions": 7178,
+      "counts": {
+        "HAL_DMA_Abort": 6,
+        "HAL_DMA_Init": 2,
+        "HAL_GPIO_Init": 1,
+        "HAL_NVIC_EnableIRQ": 1,
+        "HAL_NVIC_SetPriority": 1,
+        "HueToRGB": 4440,
+        "WS2812_GPIO_Config": 15,
+        "WS2812_Init": 365,
+        "bench_main": 2347
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setled_1000": {
+      "frames": 1000,
+      "driver_total": 20376,
+      "driver_per_frame": 20.376,
+      "all_instructions": 32433,
+      "counts": {
+        "HAL_DMA_Abort": 6,
+        "HAL_DMA_Init": 2,
+        "HAL_GPIO_Init": 1,
+        "HAL_NVIC_EnableIRQ": 1,
+        "HAL_NVIC_SetPriority": 1,
+        "WS2812_GPIO_Config": 15,
+        "WS2812_Init": 365,
+        "WS2812_SetLED": 19996,
+        "bench_main": 12046
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setbrightness_1000": {
+      "frames": 1000,
+      "driver_total": 13380,
+      "driver_per_frame": 13.38,
+      "all_instructions": 20438,
+      "counts": {
+        "HAL_DMA_Abort": 6,
+        "HAL_DMA_Init": 2,
+        "HAL_GPIO_Init": 1,
+        "HAL_NVIC_EnableIRQ": 1,
+        "HAL_NVIC_SetPriority": 1,
+        "WS2812_GPIO_Config": 15,
+        "WS2812_Init": 365,
+        "WS2812_SetBrightness": 13000,
+        "bench_main": 7047
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    }
+  },
+  "new_fastest_hal_gcc13": {
+    "single_frame": {
+      "frames": 1,
+      "driver_total": 470,
+      "driver_per_frame": 470.0,
+      "all_instructions": 620,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 44,
+        "HAL_TIM_PWM_Start": 29,
+        "HAL_TIM_PWM_Stop": 25,
+        "WS2812_DMA_TransferComplete": 10,
+        "WS2812_EncodeLED": 122,
+        "WS2812_Init": 211,
+        "WS2812_Send": 75,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 50
+      },
+      "dma_len": 128,
+      "dma_starts": 1,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "animated_100": {
+      "frames": 100,
+      "driver_total": 24131,
+      "driver_per_frame": 241.31,
+      "all_instructions": 36376,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeLED": 12200,
+        "WS2812_Init": 211,
+        "WS2812_Send": 7500,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 3200,
+        "bench_main": 2443
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "static_100": {
+      "frames": 100,
+      "driver_total": 6014,
+      "driver_per_frame": 60.14,
+      "all_instructions": 16272,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeLED": 122,
+        "WS2812_Init": 211,
+        "WS2812_Send": 4629,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 456
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "hue_256": {
+      "frames": 256,
+      "driver_total": 211,
+      "driver_per_frame": 0.82421875,
+      "all_instructions": 253,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "bench_main": 40
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setled_1000": {
+      "frames": 1000,
+      "driver_total": 16211,
+      "driver_per_frame": 16.211,
+      "all_instructions": 28259,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "WS2812_SetLED": 16000,
+        "bench_main": 12046
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setbrightness_1000": {
+      "frames": 1000,
+      "driver_total": 10211,
+      "driver_per_frame": 10.211,
+      "all_instructions": 17260,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "WS2812_SetBrightness": 10000,
+        "bench_main": 7047
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    }
+  },
+  "new_balanced_gcc13": {
+    "single_frame": {
+      "frames": 1,
+      "driver_total": 492,
+      "driver_per_frame": 492.0,
+      "all_instructions": 642,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 44,
+        "HAL_TIM_PWM_Start": 29,
+        "HAL_TIM_PWM_Stop": 25,
+        "WS2812_DMA_TransferComplete": 10,
+        "WS2812_EncodeLED": 144,
+        "WS2812_Init": 211,
+        "WS2812_Send": 75,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 50
+      },
+      "dma_len": 128,
+      "dma_starts": 1,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "animated_100": {
+      "frames": 100,
+      "driver_total": 26331,
+      "driver_per_frame": 263.31,
+      "all_instructions": 38576,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeLED": 14400,
+        "WS2812_Init": 211,
+        "WS2812_Send": 7500,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 3200,
+        "bench_main": 2443
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "static_100": {
+      "frames": 100,
+      "driver_total": 6036,
+      "driver_per_frame": 60.36,
+      "all_instructions": 16294,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeLED": 144,
+        "WS2812_Init": 211,
+        "WS2812_Send": 4629,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 456
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "hue_256": {
+      "frames": 256,
+      "driver_total": 211,
+      "driver_per_frame": 0.82421875,
+      "all_instructions": 253,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "bench_main": 40
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setled_1000": {
+      "frames": 1000,
+      "driver_total": 16211,
+      "driver_per_frame": 16.211,
+      "all_instructions": 28259,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "WS2812_SetLED": 16000,
+        "bench_main": 12046
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setbrightness_1000": {
+      "frames": 1000,
+      "driver_total": 10211,
+      "driver_per_frame": 10.211,
+      "all_instructions": 17260,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "WS2812_SetBrightness": 10000,
+        "bench_main": 7047
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    }
+  },
+  "new_balanced_frame2_gcc13": {
+    "single_frame": {
+      "frames": 1,
+      "driver_total": 493,
+      "driver_per_frame": 493.0,
+      "all_instructions": 643,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 44,
+        "HAL_TIM_PWM_Start": 29,
+        "HAL_TIM_PWM_Stop": 25,
+        "WS2812_DMA_TransferComplete": 10,
+        "WS2812_EncodeFrame": 28,
+        "WS2812_EncodeLED": 144,
+        "WS2812_Init": 211,
+        "WS2812_Send": 48,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 50
+      },
+      "dma_len": 128,
+      "dma_starts": 1,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "animated_100": {
+      "frames": 100,
+      "driver_total": 26431,
+      "driver_per_frame": 264.31,
+      "all_instructions": 38676,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeFrame": 2800,
+        "WS2812_EncodeLED": 14400,
+        "WS2812_Init": 211,
+        "WS2812_Send": 4800,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 3200,
+        "bench_main": 2443
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "static_100": {
+      "frames": 100,
+      "driver_total": 5938,
+      "driver_per_frame": 59.38,
+      "all_instructions": 16196,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeFrame": 28,
+        "WS2812_EncodeLED": 144,
+        "WS2812_Init": 211,
+        "WS2812_Send": 4503,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 456
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "hue_256": {
+      "frames": 256,
+      "driver_total": 211,
+      "driver_per_frame": 0.82421875,
+      "all_instructions": 253,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "bench_main": 40
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setled_1000": {
+      "frames": 1000,
+      "driver_total": 16211,
+      "driver_per_frame": 16.211,
+      "all_instructions": 28259,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "WS2812_SetLED": 16000,
+        "bench_main": 12046
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setbrightness_1000": {
+      "frames": 1000,
+      "driver_total": 10211,
+      "driver_per_frame": 10.211,
+      "all_instructions": 17260,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 211,
+        "WS2812_SetBrightness": 10000,
+        "bench_main": 7047
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    }
+  },
+  "new_fastest_hal_lean_fixed2_gcc13": {
+    "single_frame": {
+      "frames": 1,
+      "driver_total": 432,
+      "driver_per_frame": 432.0,
+      "all_instructions": 582,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 44,
+        "HAL_TIM_PWM_Start": 29,
+        "HAL_TIM_PWM_Stop": 25,
+        "WS2812_DMA_TransferComplete": 10,
+        "WS2812_EncodeLED": 122,
+        "WS2812_Init": 194,
+        "WS2812_Send": 54,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 50
+      },
+      "dma_len": 128,
+      "dma_starts": 1,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "animated_100": {
+      "frames": 100,
+      "driver_total": 22014,
+      "driver_per_frame": 220.14,
+      "all_instructions": 34259,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeLED": 12200,
+        "WS2812_Init": 194,
+        "WS2812_Send": 5400,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 3200,
+        "bench_main": 2443
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "static_100": {
+      "frames": 100,
+      "driver_total": 5382,
+      "driver_per_frame": 53.82,
+      "all_instructions": 15640,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "HAL_DMA_Start_IT": 4400,
+        "HAL_TIM_PWM_Start": 2900,
+        "HAL_TIM_PWM_Stop": 2500,
+        "WS2812_DMA_TransferComplete": 1000,
+        "WS2812_EncodeLED": 122,
+        "WS2812_Init": 194,
+        "WS2812_Send": 4014,
+        "WS2812_SetBrightness": 20,
+        "WS2812_SetLED": 32,
+        "bench_main": 456
+      },
+      "dma_len": 128,
+      "dma_starts": 100,
+      "delay_ms": 0,
+      "frame_us": 160.0
+    },
+    "hue_256": {
+      "frames": 256,
+      "driver_total": 194,
+      "driver_per_frame": 0.7578125,
+      "all_instructions": 236,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 194,
+        "bench_main": 40
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setled_1000": {
+      "frames": 1000,
+      "driver_total": 16194,
+      "driver_per_frame": 16.194,
+      "all_instructions": 28242,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 194,
+        "WS2812_SetLED": 16000,
+        "bench_main": 12046
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    },
+    "setbrightness_1000": {
+      "frames": 1000,
+      "driver_total": 10194,
+      "driver_per_frame": 10.194,
+      "all_instructions": 17243,
+      "counts": {
+        "HAL_DMA_Init": 2,
+        "WS2812_Init": 194,
+        "WS2812_SetBrightness": 10000,
+        "bench_main": 7047
+      },
+      "dma_len": 0,
+      "dma_starts": 0,
+      "delay_ms": 0,
+      "frame_us": 0.0
+    }
+  }
+}

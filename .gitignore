@@ -1,0 +1,22 @@
+# Generated benchmark binaries; keep JSON/Markdown evidence for the docs
+bench/out/*
+!bench/out/*.json
+!bench/out/*.md
+__pycache__/
+*.pyc
+
+# STM32 build outputs
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.lst
+
+# IDE-local state
+.vscode/
+.idea/
+Debug/
+Release/
