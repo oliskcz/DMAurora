@@ -43,6 +43,9 @@ python bench\summarize.py
 
 # Compile every public example with GCC 14 and GCC 13
 python bench\build_examples.py
+
+# Compile the README quick-start for C0 and G0
+python bench\check_quickstart.py
 ```
 
 `build.py --only TAG` filters a suite. `--spec '<JSON>'` builds a custom specification; PowerShell quoting varies, so `bench\matrix.py` is the canonical list of custom builds.
